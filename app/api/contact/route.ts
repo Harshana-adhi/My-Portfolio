@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { contactSchema } from "@/lib/contact-schema";
-import { profile } from "@/data";
+import { site } from "@/data/site";
 
 function escapeHtml(value: string) {
   return value
@@ -12,62 +12,45 @@ function escapeHtml(value: string) {
     .replace(/'/g, "&#39;");
 }
 
+// Best-effort limit per server instance: 5 messages per IP in 10 minutes.
+const hits = new Map<string, number[]>();
+function limited(ip: string) {
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < 600_000);
+  recent.push(now);
+  hits.set(ip, recent);
+  return recent.length > 5;
+}
+
+const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
+
 export async function POST(request: Request) {
-  const body = await request.json();
+  const body = await request.json().catch(() => null);
   const parsed = contactSchema.safeParse(body);
+  // "company" is the honeypot field.
+  if (!parsed.success || body.company) return fail("Please check the form and try again.", 400);
 
-  if (!parsed.success) {
-    return NextResponse.json(
-      { error: "Invalid submission.", issues: parsed.error.flatten() },
-      { status: 400 }
-    );
-  }
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
+  if (limited(ip)) return fail("Too many messages. Please try again later.", 429);
 
-  const { name, email, message } = parsed.data;
   const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return fail("The contact form is not set up on this server.", 503);
 
-  if (!apiKey) {
-    // No API key configured yet — see README for Resend setup instructions.
-    return NextResponse.json(
-      {
-        error:
-          "Email sending isn't configured yet. Set RESEND_API_KEY in .env.local (see README) to enable the contact form.",
-      },
-      { status: 503 }
-    );
-  }
-
-  const resend = new Resend(apiKey);
-
-  const escapedName = escapeHtml(name);
-  const escapedMessage = escapeHtml(message).replace(/\n/g, "<br />");
+  const { email, message } = parsed.data;
+  const name = parsed.data.name.replace(/[\r\n]+/g, " ");
 
   try {
-    const { error } = await resend.emails.send({
+    const { error } = await new Resend(apiKey).emails.send({
       from: "Harshana Praveen Portfolio <contact@harshanapraveen.best>",
-      to: `${profile.name} <${profile.email}>`,
+      to: site.email,
       replyTo: email,
       subject: `New portfolio message from ${name}`,
       text: `From: ${name} <${email}>\n\n${message}`,
-      html: `
-        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 560px; margin: 0 auto; color: #1a1a1a;">
-          <h2 style="font-size: 18px; margin-bottom: 4px;">New message from your portfolio</h2>
-          <p style="color: #555; margin-top: 0;">
-            <strong>${escapedName}</strong> (${escapeHtml(email)}) sent you a message:
-          </p>
-          <div style="background: #f5f5f5; border-radius: 8px; padding: 16px; line-height: 1.6;">
-            ${escapedMessage}
-          </div>
-        </div>
-      `,
+      html: `<p><strong>${escapeHtml(name)}</strong> (${escapeHtml(email)}) sent you a message:</p><p>${escapeHtml(message).replace(/\n/g, "<br />")}</p>`,
     });
-
-    if (error) {
-      return NextResponse.json({ error: "Failed to send message." }, { status: 502 });
-    }
-
+    if (error) return fail("Your message was not sent.", 502);
     return NextResponse.json({ success: true });
   } catch {
-    return NextResponse.json({ error: "Failed to send message." }, { status: 500 });
+    return fail("Your message was not sent.", 500);
   }
 }

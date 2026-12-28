@@ -1,73 +1,46 @@
-import type { Metadata } from "next";
-import { Antonio, Inter } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Antonio, Hanken_Grotesk } from "next/font/google";
+import { ThemeProvider } from "next-themes";
+import { Footer } from "@/components/footer";
+import { Nav } from "@/components/nav";
+import { site } from "@/data/site";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { ScrollController } from "@/components/scroll-controller";
-import { Navbar } from "@/components/sections/navbar";
-import { Footer } from "@/components/sections/footer";
-import { profile } from "@/data";
 
-const display = Antonio({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-});
-
-const sans = Inter({
-  variable: "--font-sans",
-  subsets: ["latin"],
-});
-
-const siteUrl = "https://example.com";
+const head = Antonio({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-head" });
+const body = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-body" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: `${profile.name} — Portfolio`,
-    template: `%s | ${profile.name}`,
-  },
-  description: profile.tagline,
-  openGraph: {
-    title: `${profile.name} — Portfolio`,
-    description: profile.tagline,
-    url: siteUrl,
-    siteName: `${profile.name} — Portfolio`,
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${profile.name} — Portfolio`,
-    description: profile.tagline,
-  },
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  alternates: { canonical: "/" },
+  openGraph: { title: site.title, description: site.description, url: "/", siteName: site.name.join(" "), type: "website" },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export const viewport: Viewport = { themeColor: "#121412" };
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name.join(" "),
+  url: site.url,
+  email: `mailto:${site.email}`,
+  affiliation: { "@type": "CollegeOrUniversity", name: "University of Kelaniya" },
+  sameAs: [site.github, site.linkedin],
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      suppressHydrationWarning
-      className={`${display.variable} ${sans.variable}`}
-    >
-      <body className="min-h-screen flex flex-col antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
-          <a
-            href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:top-4 focus:left-4 focus:rounded-md focus:bg-primary focus:text-primary-foreground focus:px-4 focus:py-2"
-          >
-            Skip to content
-          </a>
-          <ScrollController />
-          <Navbar />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
+    <html lang="en" id="top" className={`${head.variable} ${body.variable}`} suppressHydrationWarning>
+      <body>
+        <ThemeProvider attribute="data-theme" forcedTheme="dark">
+          <a className="sr-only-focus" href="#main">Skip to content</a>
+          <Nav />
+          <main id="main">{children}</main>
           <Footer />
         </ThemeProvider>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
       </body>
     </html>
   );
