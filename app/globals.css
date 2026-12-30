@@ -551,7 +551,8 @@ details[open] summary svg { rotate: 180deg; }
 /* Contact: the page ends in forest green, with lime for the accents */
 .finale { background: var(--forest); color: var(--paper); --state-focus: var(--accent-brand); }
 #contact { --band: var(--forest); padding: 24px 0 40px; }
-.shout { display: flex; flex-wrap: wrap; column-gap: .22em; margin: 0 0 32px -.05em; font-size: min(370px, 25vw); line-height: 1; letter-spacing: -.02em; }
+.shout { display: flex; flex-wrap: wrap; column-gap: .22em; margin: 0 0 20px -.05em; font-size: min(170px, 13.4vw); line-height: 1; letter-spacing: -.02em; }
+.shout-note { margin-bottom: 48px; }
 .contact-grid { display: grid; gap: 40px; }
 .contact-links a { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font-weight: 600; overflow-wrap: anywhere; }
 .contact-links a svg { color: var(--accent-brand); transition: rotate .4s cubic-bezier(.34, 1.8, .64, 1), scale .4s cubic-bezier(.34, 1.8, .64, 1); }
@@ -612,7 +613,7 @@ h2.reveal-in { animation-name: unmask; }
 .entry.reveal-in { animation-name: from-left; }
 #education .entry.reveal-in { animation-name: from-right; }
 .shout.reveal-in { animation: none; }
-.shout.reveal-in .letter > span { animation: letter-in .7s calc(var(--i) * 70ms) cubic-bezier(.34, 1.56, .64, 1) backwards; }
+.shout.reveal-in .letter > span { animation: letter-in .7s calc(var(--i) * 45ms) cubic-bezier(.34, 1.56, .64, 1) backwards; }
 .shout .letter > span { animation: none; }
 @keyframes reveal { from { opacity: 0; translate: 0 48px; } }
 @keyframes unmask { from { clip-path: inset(0 0 100% 0); translate: 0 60%; } to { clip-path: inset(-10% -10% -20% -10%); } }
