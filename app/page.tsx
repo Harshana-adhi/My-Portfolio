@@ -219,11 +219,11 @@ export default function Page() {
       <section id="contact" className="band finale">
         <Wave />
         <div className="wrap">
-          <h2 className="shout"><Letters words={["Let's", "talk"]} /></h2>
+          <h2 className="shout"><Letters words={["Let's", "build", "something", "great !"]} /></h2>
+          <p className="large shout-note">Have an idea or an opportunity? Contact me and I&apos;ll get back to you.</p>
           <div className="contact-grid">
             <div>
-              <p className="large">Have an opportunity, a question, or just want to say hi? My inbox is open.</p>
-              <ul className="contact-links mt-6">
+              <ul className="contact-links">
                 <li><a href={`mailto:${site.email}`}><Mail size={20} aria-hidden />{site.email}</a></li>
                 <li><a href={site.github} {...external}><Github size={20} aria-hidden />{site.github.replace("https://", "")}</a></li>
                 <li><a href={site.linkedin} {...external}><Linkedin size={20} aria-hidden />{site.linkedin.replace("https://www.", "")}</a></li>

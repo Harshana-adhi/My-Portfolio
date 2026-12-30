@@ -54,7 +54,7 @@ export function Count({ to }: { to: number }) {
 
 // Blocks that fade up as they are reached. None of them carry a nav anchor id, so scrolling to a section stays exact.
 const revealTargets =
-  "#about > h2, .about-copy, .about-tile, #services > h2, .service, #skills > h2, .skill-areas, .skill, #toolkit h2, .tool-group, #projects .all, .journey h2, .journey-intro, .entry, .moments, #certifications > h2, .cert-info, .cert-nav, .shout, .contact-grid > *";
+  "#about > h2, .about-copy, .about-tile, #services > h2, .service, #skills > h2, .skill-areas, .skill, #toolkit h2, .tool-group, #projects .all, .journey h2, .journey-intro, .entry, .moments, #certifications > h2, .cert-info, .cert-nav, .shout, .shout-note, .contact-grid > *";
 
 export function ScrollReveal() {
   useEffect(() => {
