@@ -480,6 +480,52 @@ details[open] summary svg { rotate: 180deg; }
   .tool-group:nth-child(1) .tool::before { left: 76px; top: 76px; }
 }
 
+/* Certifications: a billboard of slats that turn over to show the next certificate */
+.certs { display: grid; gap: 32px; }
+.board { --pad: 10px; position: relative; display: grid; grid-template-columns: repeat(10, 1fr); aspect-ratio: 800 / 565; padding: var(--pad); border-radius: 10px; background: #0a0c09; box-shadow: 0 0 0 1px var(--border-subtle), 0 30px 60px rgb(0 0 0 / .45); perspective: 1500px; cursor: pointer; }
+.slat, .leaf { position: relative; transform-style: preserve-3d; }
+.leaf { height: 100%; transition: transform .9s calc(var(--i) * 60ms) cubic-bezier(.6, 0, .2, 1), rotate .5s ease-out; }
+.face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; background: repeating-linear-gradient(to bottom, var(--forest) 0 14px, #2f5223 14px 28px); }
+.face + .face { transform: rotateY(180deg); }
+.face img { width: 1000%; max-width: none; height: 100%; translate: calc(var(--i) * -10%) 0; }
+.sheet { position: absolute; inset: var(--pad); width: calc(100% - 2 * var(--pad)); max-width: none; height: calc(100% - 2 * var(--pad)); pointer-events: none; }
+/* Slats tilt under the pointer, like brushing a hand along a blind. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .board:hover > .sheet { visibility: hidden; }
+  .slat:hover > .leaf { rotate: y 32deg; }
+  .slat:hover + .slat > .leaf, .slat:has(+ .slat:hover) > .leaf { rotate: y 14deg; }
+}
+/* All descriptions share one cell, so the page never jumps when they change. */
+.cert-info { display: grid; }
+.cert { grid-area: 1 / 1; visibility: hidden; }
+.cert[data-on] { visibility: visible; }
+.cert h3 { font-size: 34px; text-wrap: balance; }
+.cert-from { display: flex; flex-wrap: wrap; gap: 2px 16px; margin: 14px 0 10px; }
+.cert-nav { display: flex; align-items: flex-start; gap: 16px; }
+.cert-nav .icon-btn { flex: none; }
+.cert-nav ul { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 8px 20px; }
+.cert-nav li button { position: relative; width: 100%; min-height: 48px; padding: 8px 0 12px; text-align: left; font-size: 15px; font-weight: 600; line-height: 1.3; color: var(--text-muted); transition: color .24s ease-out; }
+.cert-nav li button:hover, .cert-nav [aria-current] { color: var(--text-primary); }
+.cert-nav li button::after, .cert-time { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px; background: var(--border-subtle); }
+.cert-time { z-index: 1; background: var(--accent-text); scale: 0 1; transform-origin: left; }
+.cert-nav [aria-current] .cert-time { scale: 1; }
+.certs[data-playing] [aria-current] .cert-time { animation: fill 7s linear both paused; }
+.certs[data-playing][data-seen]:not(:hover, :has(:focus-visible)) [aria-current] .cert-time { animation-play-state: running; }
+@keyframes fill { from { scale: 0 1; } to { scale: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .certs[data-changed] .cert[data-on] > * { animation: cert-in .7s cubic-bezier(.22, 1, .36, 1) .35s backwards; }
+  .certs[data-changed] .cert[data-on] > :nth-child(2) { animation-delay: .45s; }
+  .certs[data-changed] .cert[data-on] > :nth-child(3) { animation-delay: .55s; }
+}
+@keyframes cert-in { from { opacity: 0; clip-path: inset(0 100% 0 0); translate: 24px 0; } to { clip-path: inset(-10% -10% -10% -10%); } }
+@media (min-width: 900px) {
+  /* Sized by screen height too, so the whole certificate can be seen at once. */
+  .certs { grid-template-columns: min(56%, max(480px, 66svh * 800 / 565)) minmax(0, 1fr); gap: 40px clamp(40px, 5vw, 80px); align-items: center; }
+  .board { --pad: 14px; }
+  .cert h3 { font-size: 44px; }
+  .cert-nav { grid-column: 1 / -1; }
+}
+
 /* Beyond coding and education: one winding line runs between them */
 .journey { position: relative; display: grid; gap: 64px; padding-left: 56px; }
 .journey h2 { margin-bottom: 28px; }
@@ -529,6 +575,30 @@ details[open] summary svg { rotate: 180deg; }
 .footer a svg { transition: translate .3s ease-out; }
 .footer a:hover svg { translate: 0 -4px; }
 @media (max-width: 1099px) { .finale:is(footer) { padding-bottom: 96px; } }
+
+/* Event photos in a camera viewfinder: focus corners close in while the picture turns sharp. */
+.moments { display: flex; gap: 26px; max-width: 480px; margin: 34px 8px 0; }
+/* Widths follow each photo's shape, so both end up the same height. */
+.moment { position: relative; flex: var(--ratio) 1 0; }
+.moment img { width: 100%; height: auto; border-radius: 4px; transition: filter .45s ease-out, opacity .45s ease-out; }
+.moment::after {
+  content: ""; position: absolute; inset: -9px; pointer-events: none; transition: inset .35s cubic-bezier(.34, 1.56, .64, 1);
+  --x: linear-gradient(var(--accent-brand) 0 0) no-repeat;
+  background: var(--x) 0 0 / 20px 2px, var(--x) 0 0 / 2px 20px, var(--x) 100% 0 / 20px 2px, var(--x) 100% 0 / 2px 20px, var(--x) 0 100% / 20px 2px, var(--x) 0 100% / 2px 20px, var(--x) 100% 100% / 20px 2px, var(--x) 100% 100% / 2px 20px;
+}
+@media (hover: hover) {
+  /* Focus moves to the photo that is pointed at. */
+  .moment:hover::after { inset: -5px; }
+  .moments:has(.moment:hover) .moment:not(:hover) img { filter: blur(3px); opacity: .55; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .moments.reveal-in { animation: none; }
+  .moments.reveal-in img { animation: focus-pull 1.5s ease-in-out backwards; }
+  .moments.reveal-in .moment::after { animation: focus-lock 1.5s cubic-bezier(.22, 1, .36, 1) backwards; }
+  .moments.reveal-in .moment + .moment img, .moments.reveal-in .moment + .moment::after { animation-delay: .35s; }
+}
+@keyframes focus-pull { 0% { filter: blur(16px); opacity: 0; } 35% { filter: blur(4px); opacity: 1; } 60% { filter: blur(8px); } 100% { filter: blur(0); } }
+@keyframes focus-lock { 0% { inset: -30px; opacity: 0; } 60% { inset: -9px; opacity: 1; } 72% { opacity: .2; } 84% { opacity: 1; } 92% { opacity: .4; } }
 
 /* Arrivals: each section has its own. "backwards" leaves no styles behind, so hover effects keep working. */
 .reveal-wait { opacity: 0; }

@@ -19,6 +19,8 @@ All text, links, projects, beyond coding, education and certifications are in [d
 
 - `images/hero-bg.webp`: hero background photo.
 - `resume.pdf`: the CV.
+- `events/`: small event photos for Beyond coding.
+- `certificates/`: certificate pictures, 800 x 565.
 - `projects/`: screenshots. Set each image's width and height in `data/site.ts`.
 
 ## Theme

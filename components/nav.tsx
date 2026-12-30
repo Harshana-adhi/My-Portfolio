@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { Download, FolderGit2, Github, Layers, Linkedin, Mail, Menu, Send, Sparkles, User, X } from "lucide-react";
-import { site } from "@/data/site";
+import { certifications, site } from "@/data/site";
 
-const links = ["About", "Services", "Skills", "Projects", "Beyond coding", "Education", "Contact"];
+const links = ["About", "Services", "Skills", "Projects", ...(certifications.length ? ["Certifications"] : []), "Beyond coding", "Education", "Contact"];
 const toId = (label: string) => label.toLowerCase().replace(" ", "-");
 const dock = [
   { label: "About", id: "about", Icon: User },
@@ -82,7 +82,7 @@ export function Nav() {
   const activeLink = links.findIndex((label) => toId(label) === active);
   const lit = pointed ?? activeLink;
   const small = reading && !held && activeLink >= 0;
-  const docked = dock.findIndex(({ id }) => id === active || (id === "beyond-coding" && active === "education"));
+  const docked = dock.findIndex(({ id }) => id === active || (id === "beyond-coding" && ["certifications", "education"].includes(active)));
 
   // The bar animates between two measured widths.
   useEffect(() => {
