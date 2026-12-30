@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { Pointer } from "lucide-react";
+import { glideTo } from "@/components/smooth-scroll";
 
 // Must match the deck media query in globals.css. Everyone else gets a plain list.
 const deckQuery = "(scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 360px) and (min-height: 640px)";
@@ -87,7 +88,7 @@ export function ProjectDeck({ titles, children }: { titles: string[]; children: 
 
     goTo.current = (i) => {
       if (!media.matches) return;
-      scrollTo({ top: root.getBoundingClientRect().top + scrollY + (travel() * i) / (count - 1) });
+      glideTo(root.getBoundingClientRect().top + scrollY + (travel() * i) / (count - 1));
     };
     const cardIndex = (event: Event) => cards.indexOf((event.target as HTMLElement).closest<HTMLElement>(".project")!);
     // A click on the front card turns to the next one, starting over after the last.

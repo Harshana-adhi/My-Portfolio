@@ -176,7 +176,7 @@ export function Nav() {
         <button className="icon-btn menu-close" type="button" aria-label="Close menu" onClick={close}>
           <X size={20} aria-hidden />
         </button>
-        <a className="btn primary" href={site.resume} download onClick={close}><Download size={20} aria-hidden />Download CV</a>
+        <a className="btn primary" href={site.resume} download="Harshana Praveen CV.pdf" onClick={close}><Download size={20} aria-hidden />Download CV</a>
         <a className="btn secondary" href={site.github} target="_blank" rel="noopener noreferrer" onClick={close}><Github size={20} aria-hidden />GitHub</a>
         <a className="btn secondary" href={site.linkedin} target="_blank" rel="noopener noreferrer" onClick={close}><Linkedin size={20} aria-hidden />LinkedIn</a>
         <a className="btn secondary" href={`mailto:${site.email}`} onClick={close}><Mail size={20} aria-hidden />Email me</a>

@@ -6,6 +6,7 @@ import { ContactForm } from "@/components/contact-form";
 import { Count, RotatingRole, ScrollReveal } from "@/components/interactive";
 import { ProjectDeck } from "@/components/project-deck";
 import { Services } from "@/components/services";
+import { SmoothScroll } from "@/components/smooth-scroll";
 import { SkillWall } from "@/components/skill-wall";
 import { Wave } from "@/components/wave";
 import { SkillIcon } from "@/lib/skill-icons";
@@ -43,7 +44,7 @@ function Hero() {
         <p className="intro large">{hero.intro}</p>
         <div className="hero-actions">
           <a className="btn primary" href="#projects">View my projects<ArrowRight className="arrow" size={18} aria-hidden /></a>
-          <a className="btn secondary" href={site.resume} download><Download size={18} aria-hidden />Download CV</a>
+          <a className="btn secondary" href={site.resume} download="Harshana Praveen CV.pdf"><Download size={18} aria-hidden />Download CV</a>
         </div>
         <div className="hero-icons">
           <a className="icon-btn" href={site.github} aria-label="GitHub" {...external}><Github size={20} aria-hidden /></a>
@@ -153,6 +154,7 @@ const trail = "M80 0C10 90 10 170 80 240S150 400 80 480 10 700 80 800";
 export default function Page() {
   return (
     <>
+      <SmoothScroll />
       <ScrollReveal />
       <Hero />
       <About />
@@ -230,6 +232,14 @@ export default function Page() {
               </ul>
             </div>
             <ContactForm email={site.email} />
+            <a className="cv" href={site.resume} download="Harshana Praveen CV.pdf">
+              <span className="cv-sheet" aria-hidden><b>{site.name.join(" ")}</b><i /><i /><i /><i /></span>
+              <span className="cv-pocket">
+                <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden><path d="M0 14C50 -8 95 34 150 18S250 -4 300 14V100H0Z" /></svg>
+                <span>Download my CV<small>PDF, 3 pages</small></span>
+                <span className="cv-icon"><Download size={20} aria-hidden /></span>
+              </span>
+            </a>
           </div>
         </div>
       </section>
