@@ -570,7 +570,29 @@ details[open] summary svg { rotate: 180deg; }
 .form .send:hover svg { transform: translate(4px, -4px) rotate(8deg); }
 .form .send:disabled { opacity: .7; cursor: wait; }
 .trap { position: absolute; left: -9999px; }
-@media (min-width: 900px) { .contact-grid { grid-template-columns: 5fr 7fr; gap: 80px; } }
+/* A paper CV tucked into a pocket. It slides up when pointed at. */
+.cv { position: relative; display: block; width: min(100%, 320px); padding-top: 92px; font-weight: 700; font-size: 18px; line-height: 1.3; border-radius: 20px; }
+.cv-sheet { position: absolute; top: 24px; left: 28px; right: 28px; height: 130px; padding: 14px 18px; border-radius: 6px; background: var(--paper); color: var(--accent-on-brand); rotate: -3deg; }
+.cv-sheet b { display: block; margin-bottom: 8px; font-size: 15px; line-height: 1.2; }
+.cv-sheet i { display: block; width: 88%; height: 4px; margin-top: 7px; border-radius: 2px; background: var(--forest); opacity: .3; }
+.cv-sheet i:nth-of-type(even) { width: 62%; }
+.cv-pocket { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 104px; padding: 26px 20px 14px 24px; }
+.cv-pocket > svg { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0 0 20px 20px; fill: var(--bg-page); }
+.cv-pocket > span { position: relative; }
+.cv-pocket small { display: block; font-size: 14px; font-weight: 500; opacity: .8; }
+.cv-icon { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: var(--accent-brand); color: var(--accent-on-brand); }
+@media (prefers-reduced-motion: no-preference) {
+  .cv-sheet { transition: translate .45s cubic-bezier(.34, 1.56, .64, 1), rotate .45s cubic-bezier(.34, 1.56, .64, 1); }
+  .cv-icon svg { transition: translate .3s ease-out; }
+  .cv:is(:hover, :focus-visible) .cv-sheet { translate: 0 -20px; rotate: 2deg; }
+  .cv:is(:hover, :focus-visible) .cv-icon svg { translate: 0 3px; }
+  .cv:active .cv-sheet { translate: 0 10px; }
+}
+@media (min-width: 900px) {
+  .contact-grid { grid-template: auto 1fr / 5fr 7fr; gap: 40px 80px; }
+  .contact-grid .form { grid-area: 1 / 2 / span 2; }
+  .cv { align-self: end; }
+}
 .footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding-block: 24px 28px; border-top: 1px solid var(--border-strong); }
 .footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; font-weight: 600; }
 .footer a svg { transition: translate .3s ease-out; }
