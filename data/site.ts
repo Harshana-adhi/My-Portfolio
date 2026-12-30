@@ -11,9 +11,21 @@ export type Project = {
   focus?: string;
 };
 
-export type Entry = { title: string; place: string; meta: string; detail: string };
+export type Entry = { title: string; place: string; meta: string; detail: string; photos?: Photo[] };
 
-export type Certification = { title: string; issuer: string; date: string; url?: string };
+/** Shown small, side by side at the same height. */
+export type Photo = { src: string; width: number; height: number; alt: string };
+
+export type Certification = {
+  title: string;
+  /** Shorter name for the button that selects it. */
+  short?: string;
+  issuer: string;
+  date?: string;
+  detail: string;
+  /** All certificate pictures are shown at 800 x 565. */
+  image: string;
+};
 
 export const site = {
   url: "https://www.harshanapraveen.best",
@@ -111,6 +123,20 @@ export const beyond: { intro: string; entries: Entry[] } = {
       place: "hackX Junior School Hackathon, University of Kelaniya",
       meta: "Leadership role",
       detail: "Leading the coordination of a school-level hackathon organised by the Department of Industrial Management.",
+      photos: [
+        {
+          src: "/events/hackx-podium.webp",
+          width: 640,
+          height: 427,
+          alt: "Harshana speaking at the podium at the hackX Junior School Hackathon",
+        },
+        {
+          src: "/events/hackx-stage.webp",
+          width: 480,
+          height: 533,
+          alt: "Harshana on stage handing a hackX gift bag to a guest",
+        },
+      ],
     },
   ],
 };
@@ -131,7 +157,38 @@ export const education: Entry[] = [
 ];
 
 // The section stays hidden while this is empty.
-export const certifications: Certification[] = [];
+export const certifications: Certification[] = [
+  {
+    title: "Build Your First Production-Ready AI Agent with RAG & Tools",
+    short: "AI agent with RAG & tools",
+    issuer: "NirvanaClouds",
+    date: "19 December 2026",
+    detail: "A two-hour live online workshop on building an AI agent with retrieval-augmented generation (RAG) and tools. Another step forward in my AI journey.",
+    image: "/certificates/nirvanaclouds-ai-agent.webp",
+  },
+  {
+    title: "Build with AI: Creating AI Agents with GPT-5",
+    short: "AI agents with GPT-5",
+    issuer: "LinkedIn Learning",
+    date: "30 March 2026",
+    detail: "An online course on creating AI agents with GPT-5, covering AI agents and AI software development.",
+    image: "/certificates/linkedin-ai-agents-gpt-5.webp",
+  },
+  {
+    title: "Getting Started with Microsoft AI Development Tools",
+    short: "Microsoft AI tools",
+    issuer: "Microsoft Learn Student Ambassadors",
+    date: "October 2025",
+    detail: "A hands-on session at the University of Kelaniya on bringing AI into real-world development with Azure AI Foundry, GitHub Models and the AI Toolkit for VS Code.",
+    image: "/certificates/microsoft-ai-tools.webp",
+  },
+  {
+    title: "Web Design for Beginners",
+    issuer: "University of Moratuwa",
+    detail: "An online learning programme from the Centre for Open & Distance Learning (CODL), conducted by the Department of Information Technology.",
+    image: "/certificates/uom-web-design.webp",
+  },
+];
 
 export const services = [
   {

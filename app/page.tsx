@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import { ArrowRight, ChevronDown, Download, Github, Linkedin, Mail } from "lucide-react";
+import { Certificates } from "@/components/certificates";
 import { ContactForm } from "@/components/contact-form";
 import { Count, RotatingRole, ScrollReveal } from "@/components/interactive";
 import { ProjectDeck } from "@/components/project-deck";
@@ -124,6 +125,15 @@ function Timeline({ id, title, intro, entries }: { id: string; title: string; in
             <span className="place">{entry.place}</span>
             <span className="small muted">{entry.meta}</span>
             {entry.detail && <p className="muted">{entry.detail}</p>}
+            {entry.photos && (
+              <div className="moments">
+                {entry.photos.map(({ alt, ...photo }) => (
+                  <div key={photo.src} className="moment" style={{ "--ratio": photo.width / photo.height } as CSSProperties}>
+                    <Image {...photo} alt={alt} sizes="300px" />
+                  </div>
+                ))}
+              </div>
+            )}
           </li>
         ))}
       </ol>
@@ -190,6 +200,13 @@ export default function Page() {
         </div>
       </section>
 
+      {certifications.length > 0 && (
+        <section id="certifications" className="wrap section">
+          <h2>Certifications</h2>
+          <Certificates items={certifications} />
+        </section>
+      )}
+
       <section className="wrap section journey">
         <svg className="trail" viewBox="0 0 160 800" preserveAspectRatio="none" aria-hidden>
           <path d={trail} />
@@ -198,20 +215,6 @@ export default function Page() {
         <Timeline id="beyond-coding" title="Beyond coding" intro={beyond.intro} entries={beyond.entries} />
         <Timeline id="education" title="Education" entries={education} />
       </section>
-
-      {certifications.length > 0 && (
-        <section id="certifications" className="wrap section">
-          <h2>Certifications and achievements</h2>
-          <div className="rows">
-            {certifications.map((c) => (
-              <div key={c.title}>
-                <h3>{c.url ? <a href={c.url} {...external}>{c.title}</a> : c.title}</h3>
-                <p className="muted">{c.issuer}, {c.date}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
 
       <section id="contact" className="band finale">
         <Wave />
